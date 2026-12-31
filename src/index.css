@@ -1,0 +1,243 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-salda-bg: var(--salda-bg);
+  --color-salda-surface: var(--salda-surface);
+  --color-salda-surface-alt: var(--salda-surface-alt);
+  --color-salda-surface-hover: var(--salda-surface-hover);
+  --color-salda-surface-selected: var(--salda-surface-selected);
+  --color-salda-surface-strong: var(--salda-surface-strong);
+  --color-salda-accent: var(--salda-accent);
+  --color-salda-accent-hover: var(--salda-accent-hover);
+  --color-salda-accent-deep: var(--salda-accent-deep);
+  --color-salda-accent-ink: var(--salda-accent-ink);
+  --color-salda-success: var(--salda-success);
+  --color-salda-warning: var(--salda-warning);
+  --color-salda-danger: var(--salda-danger);
+}
+
+:root,
+[data-theme="ice-blue"] {
+  color-scheme: dark;
+  --font-display: 'Urbanist', system-ui, -apple-system, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --salda-success: #34D399;
+  --salda-warning: #FBBF24;
+  --salda-danger: #FB7185;
+
+  /* Azul hielo — claridad y orden */
+  --salda-bg: #090E14;
+  --salda-surface: #121A24;
+  --salda-surface-alt: #0D141D;
+  --salda-surface-hover: #182332;
+  --salda-surface-selected: #13273B;
+  --salda-surface-strong: #1A334D;
+  --salda-accent: #38BDF8;
+  --salda-accent-hover: #7DD3FC;
+  --salda-accent-deep: #0C4A6E;
+  --salda-accent-ink: #07111B;
+  --salda-accent-ring-soft: rgba(56, 189, 248, 0.22);
+  --salda-avatar-from: #0C4A6E;
+  --salda-avatar-to: #0D1B2A;
+  --salda-logo-1: #38BDF8;
+  --salda-logo-2: #BAE6FD;
+  --salda-logo-3: #0284C7;
+  --salda-hero-glow: radial-gradient(
+    ellipse at top,
+    rgba(56, 189, 248, 0.24) 0%,
+    rgba(14, 116, 144, 0.18) 44%,
+    rgba(9, 14, 20, 0.94) 88%
+  );
+  --salda-selection-bg: rgba(56, 189, 248, 0.3);
+  --salda-selection-text: #E0F2FE;
+}
+
+[data-theme="cobalt-trust"] {
+  --salda-warning: #FBBF24;
+  /* Azul cobalto — confianza bancaria */
+  --salda-bg: #080C15;
+  --salda-surface: #111828;
+  --salda-surface-alt: #0C1220;
+  --salda-surface-hover: #1A253B;
+  --salda-surface-selected: #17274A;
+  --salda-surface-strong: #1E3561;
+  --salda-accent: #60A5FA;
+  --salda-accent-hover: #93C5FD;
+  --salda-accent-deep: #1E3A8A;
+  --salda-accent-ink: #07101F;
+  --salda-accent-ring-soft: rgba(96, 165, 250, 0.24);
+  --salda-avatar-from: #1D4ED8;
+  --salda-avatar-to: #0F172A;
+  --salda-logo-1: #60A5FA;
+  --salda-logo-2: #DBEAFE;
+  --salda-logo-3: #2563EB;
+  --salda-hero-glow: radial-gradient(
+    ellipse at top,
+    rgba(59, 130, 246, 0.28) 0%,
+    rgba(30, 64, 175, 0.2) 44%,
+    rgba(8, 12, 21, 0.94) 88%
+  );
+  --salda-selection-bg: rgba(96, 165, 250, 0.32);
+  --salda-selection-text: #DBEAFE;
+}
+
+[data-theme="emerald-salda"] {
+  --salda-warning: #FBBF24;
+  /* Esmeralda — alivio y progreso */
+  --salda-bg: #07100D;
+  --salda-surface: #0F1D18;
+  --salda-surface-alt: #0B1612;
+  --salda-surface-hover: #162923;
+  --salda-surface-selected: #103026;
+  --salda-surface-strong: #163F32;
+  --salda-accent: #34D399;
+  --salda-accent-hover: #6EE7B7;
+  --salda-accent-deep: #065F46;
+  --salda-accent-ink: #051712;
+  --salda-accent-ring-soft: rgba(52, 211, 153, 0.22);
+  --salda-avatar-from: #047857;
+  --salda-avatar-to: #062118;
+  --salda-logo-1: #34D399;
+  --salda-logo-2: #D1FAE5;
+  --salda-logo-3: #059669;
+  --salda-hero-glow: radial-gradient(
+    ellipse at top,
+    rgba(16, 185, 129, 0.24) 0%,
+    rgba(6, 95, 70, 0.18) 44%,
+    rgba(7, 16, 13, 0.94) 88%
+  );
+  --salda-selection-bg: rgba(52, 211, 153, 0.3);
+  --salda-selection-text: #D1FAE5;
+}
+
+[data-theme="turquoise-flow"] {
+  --salda-warning: #FBBF24;
+  /* Turquesa — flujo y equilibrio */
+  --salda-bg: #071011;
+  --salda-surface: #0F1D20;
+  --salda-surface-alt: #0B1618;
+  --salda-surface-hover: #16292D;
+  --salda-surface-selected: #102F33;
+  --salda-surface-strong: #164045;
+  --salda-accent: #2DD4BF;
+  --salda-accent-hover: #5EEAD4;
+  --salda-accent-deep: #115E59;
+  --salda-accent-ink: #041615;
+  --salda-accent-ring-soft: rgba(45, 212, 191, 0.22);
+  --salda-avatar-from: #0F766E;
+  --salda-avatar-to: #082022;
+  --salda-logo-1: #2DD4BF;
+  --salda-logo-2: #CCFBF1;
+  --salda-logo-3: #0D9488;
+  --salda-hero-glow: radial-gradient(
+    ellipse at top,
+    rgba(20, 184, 166, 0.24) 0%,
+    rgba(17, 94, 89, 0.18) 44%,
+    rgba(7, 16, 17, 0.94) 88%
+  );
+  --salda-selection-bg: rgba(45, 212, 191, 0.3);
+  --salda-selection-text: #CCFBF1;
+}
+
+[data-theme="amber-gold"] {
+  /* Separate warning hue (honey-copper) from amber button accent */
+  --salda-warning: #FB923C;
+  /* Ámbar dorado — metas y ahorro */
+  --salda-bg: #0E0B07;
+  --salda-surface: #1B1610;
+  --salda-surface-alt: #14110C;
+  --salda-surface-hover: #261F16;
+  --salda-surface-selected: #2F2515;
+  --salda-surface-strong: #403117;
+  --salda-accent: #FBBF24;
+  --salda-accent-hover: #FDE68A;
+  --salda-accent-deep: #78350F;
+  --salda-accent-ink: #171005;
+  --salda-accent-ring-soft: rgba(251, 191, 36, 0.24);
+  --salda-avatar-from: #92400E;
+  --salda-avatar-to: #1C140A;
+  --salda-logo-1: #FBBF24;
+  --salda-logo-2: #FEF3C7;
+  --salda-logo-3: #D97706;
+  --salda-hero-glow: radial-gradient(
+    ellipse at top,
+    rgba(245, 158, 11, 0.24) 0%,
+    rgba(120, 53, 15, 0.18) 44%,
+    rgba(14, 11, 7, 0.94) 88%
+  );
+  --salda-selection-bg: rgba(251, 191, 36, 0.3);
+  --salda-selection-text: #FEF3C7;
+}
+
+[data-theme="classic-lime"] {
+  --salda-warning: #FBBF24;
+  /* Verde lima original (recalibrado) */
+  --salda-bg: #0A0D09;
+  --salda-surface: #141812;
+  --salda-surface-alt: #10140E;
+  --salda-surface-hover: #1D221A;
+  --salda-surface-selected: #22291B;
+  --salda-surface-strong: #27301C;
+  --salda-accent: #A3E635;
+  --salda-accent-hover: #BEF264;
+  --salda-accent-deep: #364714;
+  --salda-accent-ink: #0A0D09;
+  --salda-accent-ring-soft: rgba(163, 230, 53, 0.2);
+  --salda-avatar-from: #374813;
+  --salda-avatar-to: #1A210D;
+  --salda-logo-1: #A3E635;
+  --salda-logo-2: #E2F8B8;
+  --salda-logo-3: #65A30D;
+  --salda-hero-glow: radial-gradient(
+    ellipse at top,
+    rgba(116, 148, 34, 0.38) 0%,
+    rgba(58, 76, 18, 0.26) 44%,
+    rgba(10, 13, 9, 0.92) 88%
+  );
+  --salda-selection-bg: rgba(163, 230, 53, 0.3);
+  --salda-selection-text: #ECFCCB;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--salda-bg);
+    color: #eef2f6;
+    letter-spacing: 0.01em;
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body ::selection {
+    background-color: var(--salda-selection-bg);
+    color: var(--salda-selection-text);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.salda-hero-glow {
+  background-image: var(--salda-hero-glow);
+}
+
+.salda-avatar-gradient {
+  background-image: linear-gradient(135deg, var(--salda-avatar-from), var(--salda-avatar-to));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

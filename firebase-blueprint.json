@@ -1,0 +1,639 @@
+{
+  "entities": {
+    "DebtItem": {
+      "title": "DebtItem",
+      "description": "A debt or installment financing obligation such as Cashea, Krece, UBII credit, credit card, or loan.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["cashea", "krece", "ubii", "tarjeta_credito", "prestamo", "otro"]
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "VES"]
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "initialPaid": {
+          "type": "number"
+        },
+        "remainingAmount": {
+          "type": "number"
+        },
+        "interestRateApr": {
+          "type": "number"
+        },
+        "frequency": {
+          "type": "string",
+          "enum": ["quincenal", "mensual", "semanal"]
+        },
+        "totalInstallments": {
+          "type": "number"
+        },
+        "paidInstallments": {
+          "type": "number"
+        },
+        "installmentAmount": {
+          "type": "number"
+        },
+        "nextDueDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "purchaseDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "cutoffDay": {
+          "type": "number"
+        },
+        "dueDay": {
+          "type": "number"
+        },
+        "creditLimit": {
+          "type": "number"
+        },
+        "linkedAccountId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": ["activa", "saldada"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "provider",
+        "totalAmount",
+        "initialPaid",
+        "remainingAmount",
+        "interestRateApr",
+        "frequency",
+        "totalInstallments",
+        "paidInstallments",
+        "installmentAmount",
+        "nextDueDate",
+        "linkedAccountId",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FinancialAccount": {
+      "title": "FinancialAccount",
+      "description": "A user bank account, UBII wallet, cash reserve, or credit card.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["banco", "billetera_ubii", "tarjeta_credito", "efectivo"]
+        },
+        "institutionId": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_]*$"
+        },
+        "cardNetwork": {
+          "type": "string",
+          "enum": ["visa", "mastercard", "amex", "otra"]
+        },
+        "tag": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "isFavorite": {
+          "type": "boolean"
+        },
+        "balance": {
+          "type": "number"
+        },
+        "creditLimit": {
+          "type": "number"
+        },
+        "cutoffDay": {
+          "type": "number"
+        },
+        "dueDay": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "VES"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "kind",
+        "balance",
+        "creditLimit",
+        "cutoffDay",
+        "dueDay",
+        "currency",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaydaySchedule": {
+      "title": "PaydaySchedule",
+      "description": "Recurring income or payday configuration for matching upcoming debt installments.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "amount": {
+          "type": "number"
+        },
+        "frequency": {
+          "type": "string",
+          "enum": ["quincenal", "mensual", "semanal"]
+        },
+        "dayOne": {
+          "type": "number"
+        },
+        "dayTwo": {
+          "type": "number"
+        },
+        "accountId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "label",
+        "amount",
+        "frequency",
+        "dayOne",
+        "dayTwo",
+        "accountId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Logged installment or balance payment against a debt.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "debtId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "debtTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "amount": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "VES"]
+        },
+        "paidDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "installmentNumber": {
+          "type": "number"
+        },
+        "accountId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "debtId",
+        "debtTitle",
+        "amount",
+        "paidDate",
+        "installmentNumber",
+        "accountId",
+        "createdAt"
+      ]
+    },
+    "MovementRecord": {
+      "title": "MovementRecord",
+      "description": "Quick daily income, expense, recurring bill payment, or credit card payment transfer affecting financial accounts.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["ingreso", "gasto", "transferencia_tdc"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["pos_tarjeta", "pago_movil", "transferencia", "efectivo", "otro"]
+        },
+        "amount": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "VES", "EUR", "USDT"]
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "accountId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "destinationAccountId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "destinationAmount": {
+          "type": "number"
+        },
+        "destinationCurrency": {
+          "type": "string",
+          "enum": ["USD", "VES", "EUR", "USDT"]
+        },
+        "linkedDebtId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "recurringId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "type",
+        "title",
+        "category",
+        "amount",
+        "currency",
+        "date",
+        "accountId",
+        "createdAt"
+      ]
+    },
+    "RecurringExpense": {
+      "title": "RecurringExpense",
+      "description": "Recurring fixed monthly, biweekly, or weekly bill/subscription feeding the calendar and budget forecasts.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "amount": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "VES", "EUR", "USDT"]
+        },
+        "frequency": {
+          "type": "string",
+          "enum": ["semanal", "quincenal", "mensual"]
+        },
+        "dueDay": {
+          "type": "number"
+        },
+        "dueDayTwo": {
+          "type": "number"
+        },
+        "accountId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "paidDates": {
+          "type": "array"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "category",
+        "amount",
+        "currency",
+        "frequency",
+        "dueDay",
+        "accountId",
+        "active",
+        "paidDates",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonthlyBudget": {
+      "title": "MonthlyBudget",
+      "description": "Monthly spending budget organized by category limits for a specific YYYY-MM month.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "monthKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}$"
+        },
+        "categories": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "monthKey", "categories", "updatedAt"]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "Emergency fund, general savings bucket, or deadline-based savings goal.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["emergencia", "generales", "meta"]
+        },
+        "targetAmount": {
+          "type": "number"
+        },
+        "savedAmount": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "VES"]
+        },
+        "deadlineDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "linkedAccountId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": ["activa", "completada", "cumplida"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "kind",
+        "targetAmount",
+        "savedAmount",
+        "currency",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Customizable home screen widget layout, alert lead days, and debt payoff strategy.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "widgetOrder": {
+          "type": "array"
+        },
+        "hiddenWidgets": {
+          "type": "array"
+        },
+        "alertDaysBefore": {
+          "type": "number"
+        },
+        "monthlyExtraBudget": {
+          "type": "number"
+        },
+        "strategy": {
+          "type": "string",
+          "enum": ["avalancha", "bola_de_nieve"]
+        },
+        "customFinancingApps": {
+          "type": "array"
+        },
+        "exchangeRates": {
+          "type": "object",
+          "properties": {
+            "bcvUsdVes": { "type": "number" },
+            "bcvEurVes": { "type": "number" },
+            "parallelUsdVes": { "type": "number" },
+            "usdtVes": { "type": "number" },
+            "manualUsdVes": { "type": "number" },
+            "activeRateSource": {
+              "type": "string",
+              "enum": ["bcv", "paralelo", "usdt", "manual"]
+            }
+          }
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "widgetOrder",
+        "hiddenWidgets",
+        "alertDaysBefore",
+        "monthlyExtraBudget",
+        "strategy",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/debts/{debtId}": {
+      "schema": { "$ref": "#/entities/DebtItem" },
+      "description": "User debt and installment financing records"
+    },
+    "/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/FinancialAccount" },
+      "description": "User bank accounts, UBII wallets, cash, and credit cards"
+    },
+    "/paydays/{paydayId}": {
+      "schema": { "$ref": "#/entities/PaydaySchedule" },
+      "description": "User payday and recurring income schedules"
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Historical installment payments made by the user"
+    },
+    "/movements/{movementId}": {
+      "schema": { "$ref": "#/entities/MovementRecord" },
+      "description": "Quick income, POS card, recurring payment, credit card transfer, and expense cash movements logged by the user"
+    },
+    "/recurrings/{recurringId}": {
+      "schema": { "$ref": "#/entities/RecurringExpense" },
+      "description": "Recurring fixed bills and subscriptions managed by the user"
+    },
+    "/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/MonthlyBudget" },
+      "description": "Monthly category spending budgets"
+    },
+    "/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "User emergency fund, general savings, and deadline savings goals"
+    },
+    "/userPreferences/{prefId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "User customizable dashboard widget configuration, exchange rates, and payoff strategy"
+    }
+  }
+}

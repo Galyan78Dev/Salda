@@ -1,0 +1,6 @@
+{
+  "name": "Salda — Organizador de Deudas y Flujo de Pago",
+  "description": "Organiza tus deudas de Cashea, Krece, UBII y tarjetas de crédito, calcula tu fecha libre de deudas, sincroniza tus días de cobro y recibe recordatorios inteligentes con IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
